@@ -12,13 +12,38 @@ TEST_PR_AUC, TEST_RECALL, TEST_PRECISION = 0.8176, 0.7368, 0.9722
 
 st.markdown("""
 <style>
+/* خلفية الصفحة كلها بيضا */
+.stApp, [data-testid="stAppViewContainer"], [data-testid="stHeader"] {
+    background-color: #ffffff !important;
+}
+
+/* الـ sidebar فاتح مع خط فاصل */
+[data-testid="stSidebar"] {
+    background-color: #f8fafc !important;
+    border-right: 1px solid #e2e8f0;
+}
+
+/* النصوص لونها داكن */
+.stApp p, .stApp label, .stApp h2, .stApp h3, [data-testid="stSidebar"] * {
+    color: #0f172a;
+}
+
+/* حقول الإدخال والـ uploader والـ expander */
+[data-testid="stNumberInput"] input, [data-testid="stTextInput"] input {
+    background-color: #ffffff !important;
+    color: #0f172a !important;
+}
+[data-testid="stFileUploaderDropzone"], [data-testid="stExpander"] {
+    background-color: #f8fafc !important;
+}
+
+/* الـ Hero بنفس التصميم القديم بس خلفيته بيضا */
 .hero {
     background: #ffffff;
     border: 1px solid #dbeafe;
     border-left: 6px solid #2563eb;
     padding: 2rem 2.5rem;
     border-radius: 18px;
-    color: #0f172a;
     margin-bottom: 1.5rem;
     box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
 }
@@ -30,6 +55,7 @@ st.markdown("""
     font-size: .85rem; font-weight: 600;
 }
 </style>
+""", unsafe_allow_html=True)
 """, unsafe_allow_html=True)
 
 
