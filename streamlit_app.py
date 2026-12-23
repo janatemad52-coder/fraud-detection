@@ -10,34 +10,34 @@ st.set_page_config(page_title="Fraud Detection", page_icon="🛡️", layout="wi
 FEATURE_COLS = ["Time"] + [f"V{i}" for i in range(1, 29)] + ["Amount"]
 TEST_PR_AUC, TEST_RECALL, TEST_PRECISION = 0.8176, 0.7368, 0.9722
 
+# ---------- التصميم: الصفحة كلها بيضا ----------
 st.markdown("""
 <style>
-/* خلفية الصفحة كلها بيضا */
-.stApp, [data-testid="stAppViewContainer"], [data-testid="stHeader"] {
+.stApp, [data-testid="stAppViewContainer"], [data-testid="stHeader"], [data-testid="stBottomBlockContainer"] {
     background-color: #ffffff !important;
 }
-
-/* الـ sidebar فاتح مع خط فاصل */
 [data-testid="stSidebar"] {
     background-color: #f8fafc !important;
     border-right: 1px solid #e2e8f0;
 }
-
-/* النصوص لونها داكن */
-.stApp p, .stApp label, .stApp h2, .stApp h3, [data-testid="stSidebar"] * {
+.stApp, .stApp p, .stApp label, .stApp h2, .stApp h3, [data-testid="stSidebar"] * {
     color: #0f172a;
 }
-
-/* حقول الإدخال والـ uploader والـ expander */
-[data-testid="stNumberInput"] input, [data-testid="stTextInput"] input {
+div[data-testid="stMetric"] {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 1rem 1.2rem;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+div[data-testid="stMetricLabel"] p {color: #64748b !important;}
+[data-testid="stNumberInput"] input {
     background-color: #ffffff !important;
     color: #0f172a !important;
 }
 [data-testid="stFileUploaderDropzone"], [data-testid="stExpander"] {
     background-color: #f8fafc !important;
 }
-
-/* الـ Hero بنفس التصميم القديم بس خلفيته بيضا */
 .hero {
     background: #ffffff;
     border: 1px solid #dbeafe;
@@ -47,15 +47,14 @@ st.markdown("""
     margin-bottom: 1.5rem;
     box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
 }
-.hero h1 {color: #1e3a8a; margin: 0; font-size: 2.2rem;}
-.hero p {margin: .6rem 0 0 0; color: #475569; font-size: 1.05rem;}
+.hero h1 {color: #1e3a8a !important; margin: 0; font-size: 2.2rem;}
+.hero p {margin: .6rem 0 0 0; color: #475569 !important; font-size: 1.05rem;}
 .badge {
     display: inline-block; padding: .25rem .7rem; border-radius: 999px;
-    background: #eff6ff; color: #1d4ed8; margin-right: .4rem;
+    background: #eff6ff; color: #1d4ed8 !important; margin-right: .4rem;
     font-size: .85rem; font-weight: 600;
 }
 </style>
-""", unsafe_allow_html=True)
 """, unsafe_allow_html=True)
 
 
