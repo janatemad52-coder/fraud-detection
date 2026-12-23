@@ -10,6 +10,28 @@ st.set_page_config(page_title="Fraud Detection", page_icon="🛡️", layout="wi
 FEATURE_COLS = ["Time"] + [f"V{i}" for i in range(1, 29)] + ["Amount"]
 TEST_PR_AUC, TEST_RECALL, TEST_PRECISION = 0.8176, 0.7368, 0.9722
 
+st.markdown("""
+<style>
+.hero {
+    background: #ffffff;
+    border: 1px solid #dbeafe;
+    border-left: 6px solid #2563eb;
+    padding: 2rem 2.5rem;
+    border-radius: 18px;
+    color: #0f172a;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+}
+.hero h1 {color: #1e3a8a; margin: 0; font-size: 2.2rem;}
+.hero p {margin: .6rem 0 0 0; color: #475569; font-size: 1.05rem;}
+.badge {
+    display: inline-block; padding: .25rem .7rem; border-radius: 999px;
+    background: #eff6ff; color: #1d4ed8; margin-right: .4rem;
+    font-size: .85rem; font-weight: 600;
+}
+</style>
+""", unsafe_allow_html=True)
+
 
 @st.cache_resource
 def load_bundle():
@@ -20,22 +42,15 @@ bundle = load_bundle()
 model = bundle["model"]
 THRESHOLD = bundle["threshold"]
 
+with st.sidebar:
+    st.header("Model")
+    st.write("**Algorithm:** XGBoost (Pipeline)")
+    st.write(f"**Decision threshold:** {THRESHOLD:.4f}")
+    st.write("**Target recall (CV):** 80%")
+    st.divider()
+    st.caption("Test set: 56,746 transactions, 95 fraud cases.")
+
 st.markdown("""
-<style>
-.hero {
-    background: linear-gradient(135deg, #1e3a8a 0%, #0ea5e9 100%);
-    padding: 2rem 2.5rem;
-    border-radius: 18px;
-    color: white;
-    margin-bottom: 1.5rem;
-}
-.hero h1 {color: white; margin: 0; font-size: 2.2rem;}
-.hero p {margin: .6rem 0 0 0; opacity: .92; font-size: 1.05rem;}
-.badge {
-    display: inline-block; padding: .25rem .7rem; border-radius: 999px;
-    background: rgba(255,255,255,.18); margin-right: .4rem; font-size: .85rem;
-}
-</style>
 <div class="hero">
 <h1>🛡️ Credit Card Fraud Detection</h1>
 <p>XGBoost inside a full preprocessing pipeline, with a decision threshold chosen for an 80% recall target.</p>
@@ -44,14 +59,6 @@ st.markdown("""
 <span class="badge">Precision 97%</span>
 </div>
 """, unsafe_allow_html=True)
-
-with st.sidebar:
-    st.header("Model")
-    st.write("**Algorithm:** XGBoost (Pipeline)")
-    st.write(f"**Decision threshold:** {THRESHOLD:.4f}")
-    st.write("**Target recall (CV):** 80%")
-    st.divider()
-    st.caption("Test set: 56,746 transactions, 95 fraud cases.")
 
 c1, c2, c3, c4 = st.columns(4)
 c1.metric("Test PR-AUC", f"{TEST_PR_AUC:.3f}")
