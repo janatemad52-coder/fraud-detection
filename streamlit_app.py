@@ -110,4 +110,62 @@ c4.metric("Threshold", f"{THRESHOLD:.3f}")
 tab_csv, tab_single = st.tabs(["📂 Batch scoring (CSV)", "🔍 Single transaction"])
 
 with tab_csv:
-    file =
+    file = st.file_uploader(
+        "Upload transactions (same columns as creditcard.csv, the Class column is optional)",
+        type="csv",
+    )
+    if file is not None:
+        raw = pd.read_csv(file)
+        missing = [c for c in FEATURE_COLS if c not in raw.columns]
+        if missing:
+            st.error(f"Missing columns: {missing}")
+        else:
+            proba = model.predict_proba(raw[FEATURE_COLS])[:, 1]
+            flagged = proba >= THRESHOLD
+            result = pd.DataFrame({
+                "Fraud probability": proba,
+                "Flagged": np.where(flagged, "🚨 FRAUD", "✅ Legit"),
+            })
+
+            m1, m2, m3 = st.columns(3)
+            m1.metric("Transactions", f"{len(raw):,}")
+            m2.metric("Flagged", f"{flagged.sum():,}")
+            m3.metric("Flagged rate", f"{flagged.mean():.2%}")
+
+            if "Class" in raw.columns:
+                actual = raw["Class"].to_numpy() == 1
+                m4, m5 = st.columns(2)
+                m4.metric("Actual fraud", f"{actual.sum():,}")
+                m5.metric("Fraud caught", f"{(actual & flagged).sum():,} of {actual.sum():,}")
+                result.insert(0, "Actual", np.where(actual, "Fraud", "Legit"))
+
+            st.dataframe(
+                result,
+                column_config={
+                    "Fraud probability": st.column_config.ProgressColumn(
+                        min_value=0.0, max_value=1.0, format="%.3f"
+                    ),
+                },
+            )
+
+with tab_single:
+    col1, col2 = st.columns(2)
+    time_val = col1.number_input("Time (seconds since first transaction)", value=0.0)
+    amount_val = col2.number_input("Amount", min_value=0.0, value=100.0)
+
+    with st.expander("V1 to V28 (PCA features, default = 0)"):
+        v_cols = st.columns(4)
+        v_values = {}
+        for i in range(1, 29):
+            v_values[f"V{i}"] = v_cols[(i - 1) % 4].number_input(
+                f"V{i}", value=0.0, format="%.4f", key=f"v{i}"
+            )
+
+    if st.button("Check transaction", type="primary"):
+        row = pd.DataFrame([{"Time": time_val, **v_values, "Amount": amount_val}])[FEATURE_COLS]
+        p = float(model.predict_proba(row)[0, 1])
+        st.progress(min(p, 1.0), text=f"Fraud probability: {p:.3f}")
+        if p >= THRESHOLD:
+            st.error("🚨 Flagged as FRAUD")
+        else:
+            st.success("✅ Legit transaction")
